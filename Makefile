@@ -1,20 +1,24 @@
-NAME = program
-
-CC = cc
-CFLAGS = -Wall -Wextra -Werror
-
-SRC = main.c get_next_line/get_next_line_bonus.c get_next_line/get_next_line_utils_bonus.c
-OBJ = $(SRC:.c=.o)
+NAME    = leak-tester
+CC      = cc
+CFLAGS  = -Wall -Wextra -Werror
+SRC     = tester.c analyzer.c
+OBJ     = $(SRC:.c=.o)
+RM      = rm -f
 
 all: $(NAME)
 
 $(NAME): $(OBJ)
 	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
 
+%.o: %.c lt.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
 clean:
-	rm -f $(OBJ)
+	$(RM) $(OBJ)
 
 fclean: clean
-	rm -f $(NAME)
+	$(RM) $(NAME)
 
 re: fclean all
+
+.PHONY: all clean fclean re
