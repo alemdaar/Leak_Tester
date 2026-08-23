@@ -1,4 +1,4 @@
-# Leak Tester 🔍
+# Freere 🔍
 
 A lightweight memory leak detector for C projects. Compiles your code against
 a tracker shim and reports every `malloc` that wasn't freed, every double-free,
